@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH DO CORTE - Selecionar Serviços</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+            <div class="header">
+                <a href="https://wezlei237.github.io/ph-do-corte/principal">
+                <img src="img/logoph.jpeg" alt="Logo Barbearia PH do Corte" height="250px" width="250px">
+                </a>
+            </div>
+            <nav>
+            <ul>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/principal">Início</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/index">Agendamento</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/feed">Feed</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/loc&ctt">Encontre-nos</a></li>
+            </ul>
+        </nav>
+    <div class="container">
+        <div class="card">
+            <h2>Selecionar Serviços</h2>
+                <p>Você pode selecionar múltiplos serviços</p>
+            <div id="resumo-servicos" class="resumo-servicos hidden">
+                <h3>Serviços Selecionados:</h3>
+                <div id="servicos-selecionados"></div>
+                <div class="total-line">
+                    <span>Total:</span>
+                    <span id="total-preco">R$ 0,00</span>
+                </div>
+            </div>
+
+            <div class="service-grid">
+                <button onclick="toggleService('Corte de Cabelo', 25)" class="service-btn" data-service="Corte de Cabelo">
+                    <div class="service-info">
+                        <span>✂️</span>
+                        <span>Corte de Cabelo</span>
+                    </div>
+                    <span class="price">R$ 20,00</span>
+                </button>
+
+                <button onclick="toggleService('Barba', 15)" class="service-btn" data-service="Barba">
+                    <div class="service-info">
+                        <span>🧔</span>
+                        <span>Barba</span>
+                    </div>
+                    <span class="price">R$ 20,00</span>
+                </button>
+
+                <button onclick="toggleService('Cabelo e Barba', 35)" class="service-btn" data-service="Cabelo e Barba">
+                    <div class="service-info">
+                        <span>✂️</span>
+                        <span>Cabelo e Barba</span>
+                    </div>
+                    <span class="price">R$ 50,00</span>
+                </button>
+
+                <button onclick="toggleService('Corte + Luzes', 50)" class="service-btn" data-service="Corte + Luzes">
+                    <div class="service-info">
+                        <span>✨</span>
+                        <span>Corte + Luzes</span>
+                    </div>
+                    <span class="price">R$ 50,00</span>
+                </button>
+
+                <button onclick="toggleService('Alisamento', 20)" class="service-btn" data-service="Alisamento">
+                    <div class="service-info">
+                        <span>💇</span>
+                        <span>Alisamento</span>
+                    </div>
+                    <span class="price">R$ 20,00</span>
+                </button>
+
+                <button onclick="toggleService('Luzes', 50)" class="service-btn" data-service="Luzes">
+                    <div class="service-info">
+                        <span>✨</span>
+                        <span>Luzes</span>
+                    </div>
+                    <span class="price">R$ 50,00</span>
+                </button>
+
+                <button onclick="toggleService('Desenho', 3)" class="service-btn" data-service="Desenho">
+                    <div class="service-info">
+                        <span>🎨</span>
+                        <span>Desenho</span>
+                    </div>
+                    <span class="price">R$ 3,00</span>
+                </button>
+
+                <button onclick="toggleService('Corte Navalhado', 25)" class="service-btn" data-service="Corte Navalhado">
+                    <div class="service-info">
+                        <span>🪒</span>
+                        <span>Corte Navalhado</span>
+                    </div>
+                    <span class="price">R$ 25,00</span>
+                </button>
+
+                <button onclick="toggleService('Pomada', 30)" class="service-btn" data-service="Pomada">
+                    <div class="service-info">
+                        <span>💄</span>
+                        <span>Pomada</span>
+                    </div>
+                    <span class="price">R$ 30,00</span>
+                </button>
+
+                <button onclick="toggleService('Pézinho', 7)" class="service-btn" data-service="Pézinho">
+                    <div class="service-info">
+                        <span>✂️</span>
+                        <span>Pézinho</span>
+                    </div>
+                    <span class="price">R$ 7,00</span>
+                </button>
+
+                <button onclick="toggleService('Sombrancelhas(Na Navalha)', 7)" class="service-btn" data-service="Sombrancelhas(Na Navalha)">
+                    <div class="service-info">
+                        <span>👁️</span>
+                        <span>Sombrancelhas(Na Navalha)</span>
+                    </div>
+                    <span class="price">R$ 7,00</span>
+                </button>
+            </div>
+
+            <button id="btn-confirmar-servicos" onclick="confirmarServicos()" class="btn btn-success hidden">
+                Confirmar Serviços
+            </button>
+
+            <button onclick="window.location.href='index.html'" class="btn btn-back">
+                Voltar
+            </button>
+        </div>
+    </div>
+<footer>
+    <p>© 2025 - Universidade Católica de Brasília - Cauã Charles & Wezlei de Sousa.</p>
+</footer>
+    <script>
+        let selectedServices = JSON.parse(localStorage.getItem('selectedServices') || '[]');
+
+        function updateUI() {
+            const resumo = document.getElementById('resumo-servicos');
+            const btnConfirmar = document.getElementById('btn-confirmar-servicos');
+            
+            if (selectedServices.length > 0) {
+                resumo.classList.remove('hidden');
+                btnConfirmar.classList.remove('hidden');
+                
+                let html = '';
+                let total = 0;
+                selectedServices.forEach(service => {
+                    html += `<div class="service-item"><span>• ${service.name}</span><span>R$ ${service.price},00</span></div>`;
+                    total += service.price;
+                });
+                
+                document.getElementById('servicos-selecionados').innerHTML = html;
+                document.getElementById('total-preco').textContent = `R$ ${total},00`;
+                btnConfirmar.textContent = `Confirmar Serviços (R$ ${total},00)`;
+            } else {
+                resumo.classList.add('hidden');
+                btnConfirmar.classList.add('hidden');
+            }
+
+            // Atualizar botões
+            document.querySelectorAll('.service-btn').forEach(btn => {
+                const serviceName = btn.dataset.service;
+                const isSelected = selectedServices.some(s => s.name === serviceName);
+                
+                if (isSelected) {
+                    btn.classList.add('selected');
+                    btn.querySelector('.service-info span:first-child').textContent = '✅';
+                } else {
+                    btn.classList.remove('selected');
+                    const originalIcon = getOriginalIcon(serviceName);
+                    btn.querySelector('.service-info span:first-child').textContent = originalIcon;
+                }
+            });
+        }
+
+        function getOriginalIcon(serviceName) {
+            const icons = {
+                'Corte de Cabelo': '✂️',
+                'Barba': '🧔',
+                'Cabelo e Barba': '✂️',
+                'Corte + Luzes': '✨',
+                'Alisamento': '💇',
+                'Luzes': '✨',
+                'Desenho': '🎨',
+                'Corte Navalhado': '🪒',
+                'Pomada': '💄',
+                'Pézinho': '✂️',
+                'Sombrancelhas(Na Navalha)': '👁️'
+            };
+            return icons[serviceName] || '✂️';
+        }
+
+        function toggleService(name, price) {
+            const existingIndex = selectedServices.findIndex(s => s.name === name);
+            
+            if (existingIndex >= 0) {
+                selectedServices.splice(existingIndex, 1);
+            } else {
+                selectedServices.push({ name, price });
+            }
+            
+            updateUI();
+        }
+
+        function confirmarServicos() {
+            if (selectedServices.length > 0) {
+                localStorage.setItem('selectedServices', JSON.stringify(selectedServices));
+                window.location.href = 'index.html';
+            }
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>

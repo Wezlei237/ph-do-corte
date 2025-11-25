@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH DO CORTE - Agendamento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+            <div class="header">
+                <a href="https://wezlei237.github.io/ph-do-corte/principal">
+                <img src="img/logoph.jpeg" alt="Logo Barbearia PH do Corte" height="250px" width="250px">
+                </a>
+            </div>
+            <nav>
+            <ul>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/principal">Início</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/index">Agendamento</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/feed">Feed</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/loc&ctt">Encontre-nos</a></li>
+            </ul>
+        </nav>
+    <div class="container">       
+        <div class="card">
+            <h2>Agendamento</h2>
+            <div id="resumo" class="resumo hidden">
+                <h3>Suas seleções:</h3>
+                <div id="resumo-content"></div>
+            </div>
+
+            <button id="btn-barbeiro" class="btn btn-primary">
+                <span>👨‍💼</span>
+                <span id="barbeiro-text">Selecionar Barbeiro</span>
+            </button>
+
+            <button id="btn-servicos" class="btn btn-disabled" disabled>
+                <span>✂️</span>
+                <span id="servicos-text">Selecionar Serviços</span>
+            </button>
+
+            <button id="btn-datetime" class="btn btn-disabled" disabled>
+                <span>📅</span>
+                <span id="datetime-text">Selecionar Data e Hora</span>
+            </button>
+
+            <div id="resumo-final" class="resumo-final hidden">
+                <div class="final-card">
+                    <h3>Resumo Final:</h3>
+                    <div id="final-content"></div>
+                </div>
+                
+                <button id="btn-confirmar" class="btn btn-success">
+                    Confirmar Agendamento
+                </button>
+                <button onclick="resetSelection()" class="btn-link">
+                    Limpar seleções
+                </button>
+            </div>
+        </div>
+    </div>
+    <footer>
+            <p>© 2025 - Universidade Católica de Brasília - Cauã Charles & Wezlei de Sousa.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH DO CORTE - Selecionar Data e Hora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+            <div class="header">
+                <a href="https://wezlei237.github.io/Siteph-do-corte/principal">
+                <img src="img/logoph.jpeg" alt="Logo Barbearia PH do Corte" height="250px" width="250px">
+                </a>
+            </div>
+            <nav>
+            <ul>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/principal">Início</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/index">Agendamento</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/feed">Feed</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/loc&ctt">Encontre-nos</a></li>
+            </ul>
+        </nav>
+    <div class="container">
+        <div class="card">
+                <h2>Selecione a data e a hora desejadas</h2>
+            <div>
+                <div class="grid" id="dates-grid"></div>
+            </div>
+
+            <div id="horarios-section" class="hidden">
+                <h3 style="margin-bottom: 15px; color: #374151;">Escolha o horário:</h3>
+                <div class="grid" id="horarios-grid"></div>
+            </div>
+
+            <div id="resumo-datetime" class="resumo hidden">
+                <h3>Agendamento selecionado:</h3>
+                <div id="datetime-content"></div>
+            </div>
+
+            <button id="btn-confirmar-datetime" onclick="confirmarDateTime()" class="btn btn-success hidden">
+                Confirmar Data e Hora
+            </button>
+
+            <button onclick="window.location.href='index.html'" class="btn btn-back">
+                Voltar
+            </button>
+        </div>
+    </div>
+<footer>
+    <p>© 2025 - Universidade Católica de Brasília - Cauã Charles & Wezlei de Sousa.</p>
+</footer>
+    <script>
+        let selectedDate = null;
+        let selectedTime = null;
+
+        const horarios = [
+            '08:00', '08:30', '09:00', '09:30', '10:00', '10:30',
+            '11:00', '11:30', '14:00', '14:30', '15:00', '15:30',
+            '16:00', '16:30', '17:00', '17:30', '18:00'
+        ];
+
+        function generateDates() {
+            const datesGrid = document.getElementById('dates-grid');
+            const today = new Date();
+            
+            for (let i = 0; i < 30; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() + i);
+                
+                const button = document.createElement('button');
+                button.className = 'grid-item';
+                button.onclick = () => selectDate(date);
+                
+                const dayName = date.toLocaleDateString('pt-BR', { weekday: 'short' });
+                const day = date.getDate();
+                const month = date.getMonth() + 1;
+                
+                button.innerHTML = `
+                    <div style="font-size: 0.8rem;">${dayName}</div>
+                    <div>${day}/${month}</div>
+                `;
+                
+                button.dataset.date = date.toISOString();
+                datesGrid.appendChild(button);
+            }
+        }
+
+        function generateHorarios() {
+            const horariosGrid = document.getElementById('horarios-grid');
+            
+            horarios.forEach(horario => {
+                const button = document.createElement('button');
+                button.className = 'grid-item';
+                button.onclick = () => selectTime(horario);
+                button.innerHTML = `
+                    <div>🕐</div>
+                    <div>${horario}</div>
+                `;
+                button.dataset.time = horario;
+                horariosGrid.appendChild(button);
+            });
+        }
+
+        function selectDate(date) {
+            selectedDate = date;
+            selectedTime = null;
+            
+            // Atualizar UI das datas
+            document.querySelectorAll('#dates-grid .grid-item').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            document.querySelector(`[data-date="${date.toISOString()}"]`).classList.add('selected');
+            
+            // Mostrar horários
+            document.getElementById('horarios-section').classList.remove('hidden');
+            
+            // Limpar seleção de horário
+            document.querySelectorAll('#horarios-grid .grid-item').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            updateUI();
+        }
+
+        function selectTime(time) {
+            selectedTime = time;
+            
+            // Atualizar UI dos horários
+            document.querySelectorAll('#horarios-grid .grid-item').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            document.querySelector(`[data-time="${time}"]`).classList.add('selected');
+            
+            updateUI();
+        }
+
+        function updateUI() {
+            const resumo = document.getElementById('resumo-datetime');
+            const btnConfirmar = document.getElementById('btn-confirmar-datetime');
+            
+            if (selectedDate && selectedTime) {
+                resumo.classList.remove('hidden');
+                btnConfirmar.classList.remove('hidden');
+                
+                const dateStr = selectedDate.toLocaleDateString('pt-BR');
+                document.getElementById('datetime-content').innerHTML = 
+                    `📅 ${dateStr} às ${selectedTime}`;
+            } else {
+                resumo.classList.add('hidden');
+                btnConfirmar.classList.add('hidden');
+            }
+        }
+
+        function confirmarDateTime() {
+            if (selectedDate && selectedTime) {
+                const dateStr = selectedDate.toLocaleDateString('pt-BR');
+                localStorage.setItem('selectedDateTime', JSON.stringify({
+                    date: dateStr,
+                    time: selectedTime
+                }));
+                window.location.href = 'index.html';
+            }
+        }
+
+        generateDates();
+        generateHorarios();
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH DO CORTE - Selecionar Barbeiro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+            <div class="header">
+                <a href="https://wezlei237.github.io/ph-do-corte/principal">
+                <img src="img/logoph.jpeg" alt="Logo Barbearia PH do Corte" height="250px" width="250px">
+                </a>
+            </div>
+            <nav>
+            <ul>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/principal">Início</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/index">Agendamento</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/feed">Feed</a></li>
+                <li><a href="https://wezlei237.github.io/ph-do-corte/loc&ctt">Encontre-nos</a></li>
+            </ul>
+        </nav>
+    <div class="container">
+        <div class="card">
+            <h2>Selecionar Barbeiro</h2>
+            <button onclick="selectBarbeiro('Pedro Henrique')" class="btn btn-primary">
+                <span>👨‍💼</span>
+                <span>Pedro Henrique</span>
+            </button>
+
+            <button onclick="selectBarbeiro('Luan Sousa')" class="btn btn-primary">
+                <span>👨‍💼</span>
+                <span>Luan Sousa</span>
+            </button>
+
+            <button onclick="window.location.href='index.html'" class="btn btn-back">
+                Voltar
+            </button>
+        </div>
+    </div>
+<footer>
+    <p>© 2025 - Universidade Católica de Brasília - Cauã Charles & Wezlei de Sousa.</p>
+</footer>
+    <script>
+        function selectBarbeiro(nome) {
+            localStorage.setItem('selectedBarber', nome);
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
